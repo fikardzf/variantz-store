@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Custom kaos Variantz Store dengan live preview. Pilih warna, pilih design gallery, atur posisi depan-belakang, lalu checkout via WhatsApp." />
+  <title>Variantz Store | Custom Kaos dengan Live Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/92 backdrop-blur">
+    <div class="container-page flex h-16 items-center justify-between gap-4">
+      <a href="#top" class="logo-wordmark" aria-label="Variantz Store"><span class="v">v</span><span class="rest">ariantzstore</span></a>
+      <nav class="hidden items-center gap-6 text-sm font-semibold text-slate-600 md:flex">
+        <a href="#customizer" class="hover:text-green-600">Mulai Custom</a>
+        <a href="#final-section" class="hover:text-green-600">Preview Final</a>
+        <a href="#faq" class="hover:text-green-600">Bantuan</a>
+      </nav>
+      <button class="btn btn-primary hidden px-5 py-2 md:inline-flex" type="button" onclick="openWhatsAppConsultation(event)"><i data-lucide="message-circle" class="h-4 w-4"></i> Mau konsultasi dulu</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero-section container-page relative grid items-center gap-8 overflow-hidden py-10 lg:grid-cols-[1.05fr_.95fr] lg:py-14">
+      <img src="./public/mockups/front/black.png" alt="" class="pointer-events-none absolute hidden md:block" style="right:-40px; top:50px; width:430px; opacity:.055;">
+      <div class="hero-copy relative z-10">
+        <p class="eyebrow mb-3">Custom Kaos Tanpa Ribet</p>
+        <h1 class="section-title">Desain kaos kamu, preview dulu sebelum order.</h1>
+        <p class="section-subtitle mt-5 max-w-2xl text-lg">Pilih warna favorit, pilih design dari gallery resmi Variantz, atur posisi depan-belakang, lalu kirim detail pesanan ke WhatsApp dalam satu klik.</p>
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+          <a href="#customizer" class="btn btn-primary px-7 py-4"><i data-lucide="wand-sparkles" class="h-5 w-5"></i> Mulai Custom</a>
+          <button class="btn btn-outline px-7 py-4" type="button" onclick="openWhatsAppConsultation(event)"><i data-lucide="message-circle" class="h-5 w-5"></i> Mau konsultasi dulu</button>
+        </div>
+      </div>
+      <div class="hero-preview-card card relative z-10 p-5">
+        <div class="mb-4 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-sm font-bold text-green-600">Preview Real-Time</p>
+            <h2 class="brand-font text-2xl font-extrabold">Cek look sebelum order</h2>
+          </div>
+          <span class="rounded-full border border-green-200 bg-green-50 px-3 py-1 text-xs font-bold text-green-700">Siap Custom</span>
+        </div>
+        <div class="preview-shell preview-mini">
+          <img src="./public/mockups/front/black.png" alt="Preview kaos" class="shirt-img" id="hero-shirt">
+          <img src="./public/designs/design-01-ant-1.png" alt="Sample design" class="logo-layer" style="width:34%;left:50%;top:39%;">
+        </div>
+      </div>
+    </section>
+
+    <section id="customizer" class="container-page py-7 md:py-10">
+      <div class="mb-5 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+        <div>
+          <p class="eyebrow mb-3">Mulai dari sini</p>
+          <h2 class="brand-font text-3xl font-extrabold tracking-[-.035em] md:text-4xl">Atur kaosmu step by step.</h2>
+          <p class="section-subtitle mt-2">Ikuti 4 langkah simple: pilih warna, pasang logo depan, pasang logo belakang, lalu checkout. Kalau mau revisi, kamu bisa balik ke langkah sebelumnya kapan saja.</p>
+        </div>
+        <div class="soft-card px-4 py-3 text-sm font-semibold text-slate-600">
+          Warna pilihan: <span id="active-color-name" class="text-green-700">Black (Hitam)</span>
+        </div>
+      </div>
+
+      <div class="stepper stepper-four mb-5" aria-label="Progress customizer">
+        <button id="nav-step-1" class="step-card active" type="button" onclick="openCustomizerSection('basic', true)"><span class="num">1</span><span class="label">Warna & Ukuran</span></button>
+        <button id="nav-step-2" class="step-card" type="button" onclick="openCustomizerSection('logoFront', true)"><span class="num">2</span><span class="label">Logo Depan</span></button>
+        <button id="nav-step-3" class="step-card" type="button" onclick="openCustomizerSection('logoBack', true)"><span class="num">3</span><span class="label">Logo Belakang</span></button>
+        <button id="nav-step-4" class="step-card" type="button" onclick="openCustomizerSection('final', true)"><span class="num">4</span><span class="label">Review & Checkout</span></button>
+      </div>
+
+      <div class="card workspace-card p-5 md:p-6" id="workspace-card">
+        <div class="workspace-grid">
+          <aside class="side-preview-stack min-w-0" aria-label="Preview depan dan belakang">
+            <article class="side-preview-card active" id="preview-card-front" data-side="front">
+              <div class="preview-header">
+                <div>
+                  <p class="preview-title">Tampak Depan</p>
+                  <p class="preview-subtitle">Drag logo langsung di preview, atau pakai tools posisi di bawah.</p>
+                </div>
+                <span id="front-lock-badge" class="lock-badge"><i data-lucide="unlock" class="h-3 w-3"></i> Unlocked</span>
+              </div>
+              <div class="preview-shell preview-workspace" id="editor-preview-front">
+                <img id="editor-front-shirt" class="shirt-img" src="./public/mockups/front/black.png" alt="Mockup kaos depan">
+                <div id="empty-logo-hint-front" class="empty-logo-hint">Pilih design dari gallery</div>
+                <img id="editor-front-logo" class="logo-layer editor-logo hidden" data-side="front" alt="Logo design depan">
+              </div>
+              <div class="mobile-logo-actions mobile-only" aria-label="Tools cepat logo depan">
+                <button type="button" onclick="openMobileTools('front', event)"><i data-lucide="sliders-horizontal" class="h-4 w-4"></i><span>Posisi</span></button>
+                <button type="button" onclick="scrollToMobileGallery('front', event)"><i data-lucide="image" class="h-4 w-4"></i><span>Gallery</span></button>
+                <button type="button" onclick="lockPreview('front', event)"><i data-lucide="lock" class="h-4 w-4"></i><span>Lock</span></button>
+              </div>
+            </article>
+
+            <article class="side-preview-card" id="preview-card-back" data-side="back">
+              <div class="preview-header">
+                <div>
+                  <p class="preview-title">Tampak Belakang</p>
+                  <p class="preview-subtitle">Drag logo langsung di preview, atau pakai tools posisi di bawah.</p>
+                </div>
+                <span id="back-lock-badge" class="lock-badge"><i data-lucide="unlock" class="h-3 w-3"></i> Unlocked</span>
+              </div>
+              <div class="preview-shell preview-workspace" id="editor-preview-back">
+                <img id="editor-back-shirt" class="shirt-img" src="./public/mockups/back/black.png" alt="Mockup kaos belakang">
+                <div id="empty-logo-hint-back" class="empty-logo-hint">Pilih design dari gallery</div>
+                <img id="editor-back-logo" class="logo-layer editor-logo hidden" data-side="back" alt="Logo design belakang">
+              </div>
+              <div class="mobile-logo-actions mobile-only" aria-label="Tools cepat logo belakang">
+                <button type="button" onclick="openMobileTools('back', event)"><i data-lucide="sliders-horizontal" class="h-4 w-4"></i><span>Posisi</span></button>
+                <button type="button" onclick="scrollToMobileGallery('back', event)"><i data-lucide="image" class="h-4 w-4"></i><span>Gallery</span></button>
+                <button type="button" onclick="lockPreview('back', event)"><i data-lucide="lock" class="h-4 w-4"></i><span>Lock</span></button>
+              </div>
+            </article>
+
+            <div class="side-logo-size-note" id="side-logo-size-note">
+              <i data-lucide="info" class="h-4 w-4"></i>
+              <p><strong>Ukuran Logo tersedia A3 & A4.</strong> Positioning logo bisa bebas, namun ukuran final akan tetap kami sesuaikan agar hasil produksi tetap rapi.</p>
+            </div>
+
+            <div class="product-description-card" id="product-description-card">
+              <div class="product-description-head">
+                <p class="eyebrow !mb-1">Description</p>
+                <h3>Pakaian Katun Premium</h3>
+                <strong>Harga: Rp 135.000 / pcs</strong>
+              </div>
+              <div class="product-description-body">
+                <p class="font-extrabold text-slate-700">Spesifikasi</p>
+                <ul class="product-spec-list">
+                  <li>100% katun ring spun preshrunk</li>
+                  <li>90% katun 10% poliester untuk warna Sport Grey</li>
+                  <li>180g/m2 (24s)</li>
+                  <li>Kerah jarum tunggal 2,2 cm</li>
+                  <li>Leher dan bahu diperkuat dengan pita</li>
+                  <li>Konstruksi tubular</li>
+                  <li>Jahitan ganda pada lengan dan bagian bawah</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="preview-position-tools soft-card p-4" id="preview-position-tools">
+              <div class="mb-3 flex items-center justify-between gap-3">
+                <div>
+                  <p class="font-extrabold text-slate-800">Tools posisi <span id="position-side-label">Depan</span></p>
+                  <p class="mt-1 text-xs font-bold text-slate-400">Control dibuat dekat preview agar tidak perlu scroll naik-turun.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="status-pill" id="summary-lock">Unlocked</span>
+                  <button class="mobile-tool-close mobile-only" type="button" onclick="closeMobileTools()" aria-label="Tutup tools posisi"><i data-lucide="x" class="h-4 w-4"></i></button>
+                </div>
+              </div>
+
+              <div class="grid gap-3 md:grid-cols-[.8fr_1.2fr]">
+                <div>
+                  <p class="mb-2 text-xs font-extrabold uppercase tracking-[.12em] text-slate-500">Shortcut posisi</p>
+                  <div class="grid grid-cols-3 gap-2 md:grid-cols-1">
+                    <button class="shortcut-chip text-xs" type="button" onclick="applyLogoShortcut('leftChest')">Dada Kiri</button>
+                    <button class="shortcut-chip text-xs" type="button" onclick="applyLogoShortcut('centerChest')">Dada Tengah</button>
+                    <button class="shortcut-chip text-xs" type="button" onclick="applyLogoShortcut('backCenter')">Punggung</button>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="mb-2 block text-sm font-bold text-slate-700">Ukuran Logo: <span id="logo-size-label">Medium</span></label>
+                  <input type="range" id="logo-size-range" class="range mb-3" min="16" max="58" value="30" oninput="updateLogoSize(this.value)">
+                  <div class="grid grid-cols-2 gap-3">
+                    <label class="text-xs font-bold text-slate-600">Posisi X<input type="range" id="logo-x-range" class="range mt-2" min="18" max="82" value="50" oninput="updateLogoPosition('x', this.value)"></label>
+                    <label class="text-xs font-bold text-slate-600">Posisi Y<input type="range" id="logo-y-range" class="range mt-2" min="18" max="84" value="40" oninput="updateLogoPosition('y', this.value)"></label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-4 grid gap-2 sm:grid-cols-4">
+                <button class="btn btn-outline text-sm" type="button" onclick="resetLogoPosition()"><i data-lucide="rotate-ccw" class="h-4 w-4"></i> Reset</button>
+                <button class="btn btn-primary text-sm" id="lock-btn" type="button" onclick="lockPreview()"><i data-lucide="lock" class="h-4 w-4"></i> Lock Depan</button>
+                <button class="btn btn-outline text-sm" id="edit-btn" type="button" onclick="editPreview()"><i data-lucide="unlock" class="h-4 w-4"></i> Edit</button>
+                <button class="btn btn-danger text-sm" type="button" onclick="clearCurrentDesign()"><i data-lucide="trash-2" class="h-4 w-4"></i> Hapus</button>
+              </div>
+            </div>
+          </aside>
+
+          <section class="control-stack min-w-0">
+            <div class="workspace-toolbar soft-card p-4">
+              <div class="preview-tabs desktop-side-tabs">
+                <button class="side-chip active" data-side="front" type="button" onclick="switchShirtSide('front')">Depan</button>
+                <button class="side-chip" data-side="back" type="button" onclick="switchShirtSide('back')">Belakang</button>
+              </div>
+
+              <div class="summary-grid toolbar-summary mt-4">
+                <div class="summary-chip"><span>Warna</span><strong id="summary-color">Black</strong></div>
+                <div class="summary-chip"><span>Ukuran</span><strong id="summary-shirt-size">M</strong></div>
+                <div class="summary-chip"><span>Sisi</span><strong id="summary-side">Depan</strong></div>
+                <div class="summary-chip"><span>Logo</span><strong id="summary-logo-size">Medium</strong></div>
+                <div class="summary-chip full"><span>Design aktif</span><strong id="summary-design">Belum dipilih</strong></div>
+              </div>
+
+              <div class="stage-nav mt-4" aria-label="Navigasi section customizer">
+                <button class="stage-btn active" id="stage-basic" type="button" onclick="openCustomizerSection('basic', true)">1. Warna</button>
+                <button class="stage-btn" id="stage-logo-front" type="button" onclick="openCustomizerSection('logoFront', true)">2. Logo Depan</button>
+                <button class="stage-btn" id="stage-logo-back" type="button" onclick="openCustomizerSection('logoBack', true)">3. Logo Belakang</button>
+                <button class="stage-btn" id="stage-final" type="button" onclick="openCustomizerSection('final', true)">4. Checkout</button>
+              </div>
+            </div>
+
+            <details id="panel-basic" class="control-panel section-panel" open>
+              <summary><span>1. Pilih Warna & Ukuran</span><i data-lucide="chevron-down" class="chevron h-5 w-5"></i></summary>
+              <div class="control-body">
+                <div class="grid gap-4 lg:grid-cols-[1.25fr_.75fr] mobile-compact-grid">
+                  <div class="soft-card p-4">
+                    <div class="mb-4 flex items-center justify-between gap-3">
+                      <div>
+                        <p class="text-sm font-bold text-slate-500">Warna Pilihan</p>
+                        <h4 id="selected-color-label" class="brand-font text-xl font-extrabold">Black</h4>
+                      </div>
+                      <span id="color-lock-status" class="status-pill warn">Belum dipilih</span>
+                    </div>
+                    <select name="base_colour" id="base_colour" class="sr-only" aria-label="Pilih warna dasar kaos"></select>
+                    <div id="color-palette" class="color-palette"></div>
+                  </div>
+
+                  <div class="soft-card p-4">
+                    <div class="mb-4 flex items-center justify-between gap-3">
+                      <div>
+                        <p class="text-sm font-bold text-slate-500">Ukuran</p>
+                        <h4 id="selected-size-label" class="brand-font text-xl font-extrabold">M</h4>
+                      </div>
+                    </div>
+                    <div class="size-picker-row" id="size-picker"></div>
+                    <p id="size-extra-note" class="size-extra-note">Ukuran 2XL & 3XL dikenakan biaya tambahan Rp 10.000.</p>
+                    <div class="size-guide-compact" id="size-guide-compact">
+                      <div class="size-guide-head">
+                        <strong>Panduan Ukuran</strong>
+                        <span>Toleransi 1–2,5 cm</span>
+                      </div>
+                      <div class="size-guide-table-wrap">
+                        <table>
+                          <thead>
+                            <tr>
+                              <th>Size</th>
+                              <th>Lebar Dada</th>
+                              <th>Panjang</th>
+                              <th>Lengan</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr><td>S</td><td>47 cm</td><td>67 cm</td><td>19 cm</td></tr>
+                            <tr><td>M</td><td>50 cm</td><td>70 cm</td><td>19.5 cm</td></tr>
+                            <tr><td>L</td><td>53 cm</td><td>73 cm</td><td>20 cm</td></tr>
+                            <tr><td>XL</td><td>56 cm</td><td>75 cm</td><td>20.5 cm</td></tr>
+                            <tr><td>2XL</td><td>59 cm</td><td>77 cm</td><td>21 cm</td></tr>
+                            <tr><td>3XL</td><td>62 cm</td><td>80 cm</td><td>21.5 cm</td></tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                  <button class="btn btn-primary" id="color-lock-btn" type="button" onclick="lockShirtColor()"><i data-lucide="check" class="h-4 w-4"></i> Lanjut ke Logo Depan</button>
+                  <button class="btn btn-outline hidden" id="color-edit-btn" type="button" onclick="editShirtColor()"><i data-lucide="pencil" class="h-4 w-4"></i> Ubah Warna / Ukuran</button>
+                </div>
+              </div>
+            </details>
+
+            <details id="panel-logo" class="control-panel section-panel is-hidden" open>
+              <summary><span id="panel-logo-title">2. Customize Logo Depan</span><i data-lucide="chevron-down" class="chevron h-5 w-5"></i></summary>
+              <div class="control-body">
+                <div class="notice mb-4" id="logo-section-note">Pilih design dari gallery untuk tampak depan, lalu atur posisi lewat tools di samping preview.</div>
+                <div class="mb-4 flex items-center justify-between gap-3">
+                  <p class="font-extrabold text-slate-800">Pilih dari gallery</p>
+                  <p class="text-xs font-bold text-slate-400">Setelah dipilih, preview akan langsung berubah.</p>
+                </div>
+                <div id="design-gallery" class="design-gallery"></div>
+              </div>
+            </details>
+
+            <details id="panel-final" class="control-panel section-panel is-hidden" open>
+              <summary><span>4. Review Final & Checkout</span><i data-lucide="chevron-down" class="chevron h-5 w-5"></i></summary>
+              <div class="control-body" id="final-section">
+                <div class="final-preview-grid">
+                  <div class="soft-card p-4">
+                    <div class="mb-3 flex items-center justify-between gap-3"><strong>Depan</strong><span id="front-final-status" class="final-card-status">Unlocked</span></div>
+                    <div class="preview-shell preview-final"><img class="shirt-img" id="final-front-shirt" src="./public/mockups/front/black.png" alt="Final depan"><img class="logo-layer hidden" id="final-front-logo" alt="Logo final depan"></div>
+                  </div>
+                  <div class="soft-card p-4">
+                    <div class="mb-3 flex items-center justify-between gap-3"><strong>Belakang</strong><span id="back-final-status" class="final-card-status">Unlocked</span></div>
+                    <div class="preview-shell preview-final"><img class="shirt-img" id="final-back-shirt" src="./public/mockups/back/black.png" alt="Final belakang"><img class="logo-layer hidden" id="final-back-logo" alt="Logo final belakang"></div>
+                  </div>
+                </div>
+
+                <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                  <button class="btn btn-primary" type="button" onclick="generateCombinedPreviewPNG()"><i data-lucide="image-down" class="h-4 w-4"></i> Download Preview PNG</button>
+                  <button class="btn btn-outline" type="button" onclick="showCheckout()"><i data-lucide="shopping-bag" class="h-4 w-4"></i> Lanjut Checkout</button>
+                </div>
+
+                <div id="checkout" class="mt-5">
+                  <div class="grid gap-5 lg:grid-cols-[1.05fr_.95fr] mobile-compact-grid">
+                    <div id="checkout-panel" class="soft-card p-5">
+                      <h4 class="brand-font text-2xl font-extrabold">Lengkapi detail pesanan</h4>
+                      <div class="notice mt-4">Isi data dengan lengkap supaya tim kami bisa cek ongkir, estimasi ekspedisi, dan proses order lebih cepat.</div>
+                      <div class="mt-5 grid gap-4">
+                        <div class="grid gap-4 sm:grid-cols-2">
+                          <label class="checkout-field block text-sm font-bold text-slate-700"><span class="checkout-label-text">Nama Customer</span><input id="customer-name" class="input mt-2" type="text" placeholder="Nama lengkap kamu" oninput="syncCheckoutField('customerName', this.value)"></label>
+                          <label class="checkout-field block text-sm font-bold text-slate-700"><span class="checkout-label-text">Nomor WhatsApp</span><input id="customer-whatsapp" class="input mt-2" type="tel" placeholder="Nomor WhatsApp aktif" oninput="syncCheckoutField('customerWhatsapp', this.value)"></label>
+                        </div>
+                        <div class="grid gap-4 sm:grid-cols-2">
+                          <label class="checkout-field block text-sm font-bold text-slate-700"><span class="checkout-label-text">Kota / Kabupaten</span><input id="customer-city" class="input mt-2" type="text" placeholder="Kota / Kabupaten" oninput="syncCheckoutField('city', this.value)"></label>
+                          <label class="checkout-field block text-sm font-bold text-slate-700"><span class="checkout-label-text">Kecamatan</span><input id="customer-district" class="input mt-2" type="text" placeholder="Kecamatan" oninput="syncCheckoutField('district', this.value)"></label>
+                        </div>
+                        <div class="grid gap-4 sm:grid-cols-2">
+                          <label class="checkout-field block text-sm font-bold text-slate-700"><span class="checkout-label-text">Kelurahan</span><input id="customer-village" class="input mt-2" type="text" placeholder="Kelurahan" oninput="syncCheckoutField('village', this.value)"></label>
+                          <label class="checkout-field block text-sm font-bold text-slate-700"><span class="checkout-label-text">Kode Pos</span><input id="customer-postal" class="input mt-2" type="text" inputmode="numeric" placeholder="Kode Pos" oninput="syncCheckoutField('postalCode', this.value)"></label>
+                        </div>
+                        <label class="checkout-field block text-sm font-bold text-slate-700"><span class="checkout-label-text">Alamat Lengkap</span><textarea id="customer-address" class="textarea mt-2" placeholder="Alamat lengkap, nomor rumah, RT/RW, dan patokan bila ada." oninput="syncCheckoutField('address', this.value)"></textarea></label>
+                        <div class="grid gap-4 sm:grid-cols-2">
+                          <label class="checkout-field block text-sm font-bold text-slate-700"><span class="checkout-label-text">Ukuran Terpilih</span><input id="locked-size" class="input mt-2 bg-slate-50 font-extrabold" type="text" value="M" readonly></label>
+                          <label class="checkout-field block text-sm font-bold text-slate-700"><span class="checkout-label-text">Total Kaos</span><input id="quantity" class="input mt-2 bg-slate-50 font-extrabold" type="text" value="1 pcs" readonly></label>
+                        </div>
+                        <label class="checkout-field block text-sm font-bold text-slate-700"><span class="checkout-label-text">Deskripsi Detail Custom <span class="font-semibold text-slate-400">(Optional)</span></span><textarea id="custom-notes" class="textarea mt-2" placeholder="Contoh: logo depan dibuat agak kecil, belakang punggung tengah, atau catatan khusus lainnya." oninput="syncCheckoutField('customNotes', this.value)"></textarea></label>
+                        <div class="cart-checkout-actions">
+                          <button id="cart-button" class="btn btn-outline" disabled type="button" onclick="addCurrentToCart()"><i data-lucide="shopping-cart" class="h-4 w-4"></i> Masukkan ke Keranjang</button>
+                          <button id="order-button" class="btn btn-primary" disabled type="button" onclick="generateWhatsAppOrder()"><i data-lucide="send" class="h-4 w-4"></i> Kirim Pesanan ke WhatsApp</button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="soft-card p-5 order-summary-card">
+                      <h4 class="brand-font text-2xl font-extrabold">Cek ulang pesanan</h4>
+                      <div class="cart-mini-header">
+                        <span id="cart-count-label">0 item di keranjang</span>
+                        <strong>Promo 2 pcs = Rp 260.000</strong>
+                      </div>
+                      <div id="cart-summary-list" class="cart-summary-list"></div>
+                      <p id="cart-promo-note" class="cart-promo-note">Promo aktif untuk pembelian minimal 2 pcs: 2 kaos hanya Rp 260.000.</p>
+                      <div class="mt-4 space-y-1 text-sm">
+                        <div class="checkout-row"><span>Warna Kaos</span><strong id="order-color">Black</strong></div>
+                        <div class="checkout-row"><span>Ukuran</span><strong id="order-size">M</strong></div>
+                        <div class="checkout-row"><span>Quantity</span><strong id="order-qty">1 pcs</strong></div>
+                        <div class="checkout-row"><span>Kota/Kabupaten</span><strong id="order-city">Belum diisi</strong></div>
+                        <div class="checkout-row"><span>Kecamatan</span><strong id="order-district">Belum diisi</strong></div>
+                        <div class="checkout-row"><span>Kelurahan</span><strong id="order-village">Belum diisi</strong></div>
+                        <div class="checkout-row"><span>Kode Pos</span><strong id="order-postal">Belum diisi</strong></div>
+                        <div class="checkout-row"><span>Diskon</span><strong id="order-discount">Rp 0</strong></div>
+                        <div class="checkout-row border-t border-slate-200 pt-3 text-base"><span class="!font-extrabold !text-green-800">Total Harga</span><strong id="order-total" class="text-green-700">Rp 135.000</strong></div>
+                      </div>
+                      <div class="detail-box mt-4"><strong>Alamat:</strong> <span id="order-address">Belum ada alamat lengkap.</span></div>
+                      <div class="detail-box mt-3"><strong>Deskripsi:</strong> <span id="order-notes">Belum ada catatan tambahan.</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="container-page py-10 md:py-14">
+      <div class="mx-auto mb-8 max-w-2xl text-center">
+        <p class="eyebrow mb-3">Bantuan</p>
+        <h2 class="brand-font text-3xl font-extrabold tracking-[-.035em] md:text-4xl">Masih ada yang ingin ditanyakan?</h2>
+      </div>
+      <div class="mx-auto max-w-3xl space-y-3">
+        <details class="control-panel"><summary>Apakah bisa request design di luar gallery?<i data-lucide="chevron-down" class="chevron h-5 w-5"></i></summary><div class="control-body text-slate-600">Untuk saat ini pilihan design mengikuti gallery resmi yang tersedia di website, supaya hasil produksi tetap sesuai standar Variantz Store.</div></details>
+        <details class="control-panel"><summary>Posisi logo bisa diatur sendiri?<i data-lucide="chevron-down" class="chevron h-5 w-5"></i></summary><div class="control-body text-slate-600">Bisa. Logo bisa kamu geser langsung di preview atau diatur lewat slider posisi dan ukuran.</div></details>
+        <details class="control-panel"><summary>Kapan pesanan diproses dan dikirim?<i data-lucide="chevron-down" class="chevron h-5 w-5"></i></summary><div class="control-body text-slate-600">Jika kamu memesan antara hari Senin–Rabu, maka pesanan akan diproses pada hari Kamis dan pengiriman akan dilakukan setiap hari Jumat.</div></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer border-t border-slate-200 bg-white py-8">
+    <a class="container-page footer-link flex flex-col items-center justify-between gap-3 text-center text-sm text-slate-500 md:flex-row md:text-left" href="https://karlabs-dev.netlify.app" target="_blank" rel="noopener noreferrer" aria-label="Website dikembangkan oleh Karlabs Dev">
+      <p class="logo-wordmark"><span class="v">v</span><span class="rest">ariantzstore</span></p>
+      <p>© 2026 Variantz Store. Website developed by <strong>Karlabs Dev</strong>.</p>
+    </a>
+  </footer>
+
+
+  <div id="app-notification-backdrop" class="app-notification-backdrop" aria-hidden="true">
+    <div class="app-notification-card" role="dialog" aria-modal="true" aria-labelledby="app-notification-title">
+      <div class="app-notification-icon" id="app-notification-icon"><i data-lucide="check" class="h-5 w-5"></i></div>
+      <div class="app-notification-content">
+        <p class="eyebrow !mb-1" id="app-notification-eyebrow">Notification</p>
+        <h3 id="app-notification-title">Berhasil</h3>
+        <p id="app-notification-message">Update berhasil diproses.</p>
+      </div>
+      <div class="app-notification-actions">
+        <button id="app-notification-secondary" class="btn btn-outline app-notification-secondary hidden" type="button" onclick="closeAppNotification(false)">Tutup</button>
+        <button id="app-notification-primary" class="btn btn-primary" type="button" onclick="closeAppNotification(true)">OK</button>
+      </div>
+    </div>
+  </div>
+
+
+  <div id="mobile-tool-backdrop" class="mobile-tool-backdrop mobile-only" onclick="closeMobileTools()" aria-hidden="true"></div>
+
+  <div class="mobile-action-bar" aria-label="Aksi cepat mobile">
+    <button class="btn btn-outline" type="button" onclick="switchShirtSide('front')">Depan</button>
+    <button class="btn btn-outline" type="button" onclick="switchShirtSide('back')">Belakang</button>
+    <button class="btn btn-primary" id="mobile-lock-btn" type="button" onclick="lockPreview()">Lock Depan</button>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
