@@ -1180,18 +1180,11 @@ async function generateWhatsAppOrder() {
 
     const filename = 'variantz-order-preview.png';
     const blob = await createFinalPreviewBlob(orderItems);
-    const file = new File([blob], filename, { type: 'image/png' });
     const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
-    if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share({
-        title: 'Variantz Store Order Preview',
-        text: message,
-        files: [file]
-      });
-      return;
-    }
-
+    // Checkout harus langsung masuk ke room chat nomor admin.
+    // Karena WhatsApp deep link tidak bisa auto-attach PNG ke nomor tertentu,
+    // file preview tetap dibuat/download lebih dulu, lalu chat admin langsung dibuka.
     downloadBlob(blob, filename);
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   } catch (error) {
